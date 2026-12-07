@@ -3,6 +3,9 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function requireAdmin(options?: { requireMfa?: boolean }) {
   const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    redirect('/account');
+  }
   const { data: { user }, error } = await supabase.auth.getUser();
 
   if (error || !user) {

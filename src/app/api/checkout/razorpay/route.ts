@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createSupabaseServerClient, createSupabaseServiceClient } from '@/lib/supabase/server';
+import {
+  createSupabaseServerClient,
+  createSupabaseServiceClient,
+  isSupabaseServiceConfigured,
+} from '@/lib/supabase/server';
 import { calculateServerOrderTotals } from '@/lib/pricing';
 import { getRazorpayClient } from '@/lib/razorpay';
+import { CRAFT_PRODUCTS } from '@/data/catalog';
+
+const mockOrders = new Map<string, { id: string; order_number: string; total_paise: number }>();
 
 const CheckoutSchema = z.object({
   idempotencyKey: z.string().min(8).max(128),
@@ -31,8 +38,75 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid checkout payload', details: parsed.error.flatten() }, { status: 400 });
     }
 
+    // In-memory fallback when Supabase credentials are not configured in preview
+    if (!isSupabaseServiceConfigured()) {
+      const existing = mockOrders.get(parsed.data.idempotencyKey);
+      if (existing) {
+        return NextResponse.json({ order: existing, deduplicated: true });
+      }
+
+      const catalogMap = new Map(CRAFT_PRODUCTS.map((p) => [p.id, p]));
+      const lines = parsed.data.items.map((item) => {
+        const prod = catalogMap.get(item.productId);
+        if (!prod) {
+          throw new Error(`Product ${item.productId} is unavailable`);
+        }
+        return {
+          productId: prod.id,
+          variantId: item.variantId ?? null,
+          quantity: item.quantity,
+          unitPricePaise: prod.pricePaise,
+          gstRateBps: 1800,
+          gstInclusive: true,
+          sku: prod.sku,
+          name: prod.name,
+        };
+      });
+
+      const totals = calculateServerOrderTotals(lines);
+      const orderNumber = `CAC-${Date.now().toString(36).toUpperCase()}`;
+      const newOrder = {
+        id: crypto.randomUUID(),
+        order_number: orderNumber,
+        total_paise: totals.totalPaise,
+      };
+      mockOrders.set(parsed.data.idempotencyKey, newOrder);
+
+      if (parsed.data.paymentMethod === 'cod') {
+        return NextResponse.json({ order: newOrder, paymentMethod: 'cod', mocked: true });
+      }
+
+      const hasRazorpay = Boolean(process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+      if (hasRazorpay) {
+        const rzp = getRazorpayClient();
+        const rzpOrder = await rzp.orders.create({
+          amount: totals.totalPaise,
+          currency: 'INR',
+          receipt: newOrder.order_number,
+          notes: { order_id: newOrder.id },
+        });
+        return NextResponse.json({
+          order: newOrder,
+          razorpayOrderId: rzpOrder.id,
+          amountPaise: totals.totalPaise,
+          currency: 'INR',
+          keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+          mockedDb: true,
+        });
+      }
+
+      return NextResponse.json({
+        order: newOrder,
+        razorpayOrderId: `order_mock_${Date.now().toString(36)}`,
+        amountPaise: totals.totalPaise,
+        currency: 'INR',
+        keyId: 'rzp_test_mock',
+        mocked: true,
+      });
+    }
+
     const userClient = await createSupabaseServerClient();
-    const { data: { user } } = await userClient.auth.getUser();
+    const user = userClient ? (await userClient.auth.getUser()).data.user : null;
     const adminDb = createSupabaseServiceClient();
 
     // Idempotency check: prevent duplicate order creation
