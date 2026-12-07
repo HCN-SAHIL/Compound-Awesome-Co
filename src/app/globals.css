@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-serif: Georgia;
+    --font-sans: Arial;
+    --font-mono: Consolas;
+  }
+
   html {
     background-color: #f4ede2;
     color: #1e1916;
