@@ -3,6 +3,7 @@
 This folder contains a complete pre-redesign snapshot of **Compound Awesome Co.** taken before applying the superhero comic-panel UI theme.
 
 ## Contents
+
 - `Compound-Awesome-Co-main-2026-12-08.bundle` - Complete restorable Git history for the 2026-12-08 snapshot.
 - `pre-comic-ui-snapshot.tar.gz` - Full snapshot of `src/`, `public/`, `supabase/`, `tests/`, and root config files (`package.json`, `tailwind.config.ts`, `next.config.ts`, etc.).
 - `restore.sh` - One-command restore script to roll back to the previous UI if the site goes down or needs an immediate revert.
@@ -18,6 +19,7 @@ git switch main
 ```
 
 ## How to Restore & Restart
+
 Run from the repository root:
 
 ```bash

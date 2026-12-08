@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 // Mirror of server-side pricing invariants for zero-dependency verification
 function calculateTotals(lines, discountPaise = 0) {
@@ -37,5 +38,14 @@ test('Discounted subtotal determines whether shipping is complimentary', () => {
   assert.equal(res.subtotalPaise, 205000);
   assert.equal(res.shippingPaise, 12000);
   assert.equal(res.totalPaise, 207000);
+});
+
+test('Supabase extension migration references the quotes table from the initial schema', () => {
+  const initialSchema = readFileSync(new URL('../supabase/migrations/0001_initial_schema.sql', import.meta.url), 'utf8');
+  const extension = readFileSync(new URL('../supabase/migrations/0002_makers_digital_commissions.sql', import.meta.url), 'utf8');
+
+  assert.match(initialSchema, /create table public\.quotes\s*\(/i);
+  assert.match(extension, /references public\.quotes\(id\)/i);
+  assert.doesNotMatch(extension, /public\.custom_quotes/i);
 });
 

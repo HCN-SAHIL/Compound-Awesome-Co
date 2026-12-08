@@ -32,6 +32,7 @@
 3. **Owner's Own Pieces & Pieces from Partner Makers** (with per-maker commission share tracking; payouts settled offline by the owner in v1)
 
 ### Five Craft Categories
+
 1. **Engineering**
 2. **Art**
 3. **Craft**
