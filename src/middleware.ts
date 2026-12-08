@@ -52,20 +52,13 @@ export function middleware(request: NextRequest) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(self)');
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
 
-  if (request.nextUrl.pathname.startsWith('/api/webhooks/')) {
-    return response;
-  }
-
   const key = getClientKey(request);
-  const isCheckout = request.nextUrl.pathname === '/api/checkout/razorpay';
-  const limited = isCheckout
-    ? isRateLimited(`checkout:${key}`, 10, 10 * 60 * 1000)
-    : request.nextUrl.pathname.startsWith('/api/')
-      ? isRateLimited(`api:${key}`, 120, 60 * 1000)
-      : false;
+  const limited = request.nextUrl.pathname.startsWith('/api/')
+    ? isRateLimited(`api:${key}`, 120, 60 * 1000)
+    : false;
 
   if (limited) {
     return NextResponse.json(

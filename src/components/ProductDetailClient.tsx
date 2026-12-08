@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Check, ShoppingBag, Ruler, Scale, Clock, Download, Hammer } from 'lucide-react';
+import { Check, ShoppingBag, Ruler, Scale, Clock, Download, Hammer, MessageCircle } from 'lucide-react';
 import { CraftProduct, MAKERS, formatPaise } from '@/data/catalog';
 import { useCart } from './CartProvider';
 import { ModelPreviewSlot } from './ModelPreviewSlot';
+import { createWhatsAppOrderLink } from '@/lib/whatsapp';
 
 export function ProductDetailClient({ product }: { product: CraftProduct }) {
   const { addItem } = useCart();
@@ -144,6 +145,22 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
             Add to Basket
           </button>
         </div>
+
+        <a
+          href={createWhatsAppOrderLink([{
+            name: product.name,
+            sku: product.sku,
+            slug: product.slug,
+            finish,
+            quantity: product.kind === 'digital' ? 1 : qty,
+            unitPricePaise: product.pricePaise,
+          }])}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="workshop-btn-secondary w-full"
+        >
+          <MessageCircle className="w-4 h-4" /> Order this item on WhatsApp
+        </a>
 
         <Link
           href="/commissions"

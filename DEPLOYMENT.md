@@ -1,9 +1,9 @@
 # Deployment & Staging-to-Production Checklist
 
 1. **GitHub:** Push this repository to a private GitHub repo owned by Compound Awesome Co.
-2. **Separate Environments:** Create two Supabase projects (`compound-awesome-staging` and `compound-awesome-prod`) and two Razorpay key sets (`rzp_test_*` for staging, `rzp_live_*` for production).
+2. **Separate Environments:** Create two Supabase projects (`compound-awesome-staging` and `compound-awesome-prod`). Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in each environment to the workshop contact number.
 3. **Vercel:** Import the GitHub repo in Vercel. Map `main` branch to Production env vars and `staging` / Preview branches to Staging env vars.
-4. **Razorpay Webhooks:** Configure `https://<your-domain>/api/webhooks/razorpay` in Razorpay Dashboard -> Webhooks for `payment.captured` and `order.paid` events, and store the signing secret in `RAZORPAY_WEBHOOK_SECRET`.
+4. **WhatsApp orders:** Set `NEXT_PUBLIC_WHATSAPP_NUMBER=917738260440` (digits only) in the production environment. Product pages and the cart open WhatsApp with a prefilled order containing item names, SKUs, selected options, quantities, prices, and product links. No online payment is collected; confirm shipping and payment directly with the customer.
 5. **Admin MFA:** Enable TOTP MFA in Supabase Auth -> Providers/MFA so `/admin` enforces `aal2`.
 
 ## Automatic Recovery

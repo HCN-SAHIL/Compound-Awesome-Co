@@ -2,7 +2,7 @@
 
 **Goal:** An online shop for handmade engineering, art, craft, collectibles, and cosplay props that feels like walking into a working workshop: worn, warm, tactile, and artistic—never techy.
 
-**Existing Stack:** Next.js 15 (App Router) + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, Storage, RLS) + Razorpay + Vercel.  
+**Existing Stack:** Next.js 15 (App Router) + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, Storage, RLS) + WhatsApp order handoff + Vercel.
 **Out of v1:** 3D product previews (Phase 6), Shopify (declined).
 
 ---
@@ -50,7 +50,7 @@
 ├── /makers             Guild makers directory
 │   └── /[slug]         Maker profile (portrait, story, craft, their pieces)
 ├── /workshop           The Workshop (story, tools, weathering & finishing process)
-├── /checkout           Satchel dispatch, shipping zones, & Razorpay / COD
+├── /checkout           Order review and WhatsApp handoff (no online payment)
 ├── /account            Customer account (orders, digital downloads, commission threads, saved pieces)
 ├── /maker              Maker Desk (own pieces, own orders — maker role)
 └── /admin              Back Office (everything — owner role, MFA AAL2)
@@ -75,7 +75,7 @@
 
 1. **Phase 1 — Look & Storefront:** Design system, Home, Shop, Piece, Makers, Workshop pages with realistic sample catalogue (no sign-in required).
 2. **Phase 2 — Real Catalogue & Back Office:** Supabase Auth sign-in, Owner Back Office, Maker Desk, live product/maker/stock management.
-3. **Phase 3 — Basket & Checkout:** Guest-to-account basket merge, shipping zones, Razorpay/COD webhooks, atomic stock decrement, private signed digital download links, order emails.
-4. **Phase 4 — Commissions:** Request form, maker/owner quotes, deposit payment, progress photo thread, approval, balance payment.
+3. **Phase 3 — Basket & Order Handoff:** Guest-to-account basket merge, WhatsApp order details, shipping confirmation, atomic stock decrement, private digital downloads handled directly with the workshop.
+4. **Phase 4 — Commissions:** Request form, maker/owner quotes, progress photo thread, and approval.
 5. **Phase 5 — Polish:** Journal (build logs), reviews, saved pieces, SEO structured data, share images, performance pass.
 6. **Phase 6 — Later:** Interactive 3D previews (`ModelPreviewSlot`) and automated maker payouts.

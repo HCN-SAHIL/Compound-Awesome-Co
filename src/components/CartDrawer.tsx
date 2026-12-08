@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
+import { X, Plus, Minus, Trash2, MessageCircle } from 'lucide-react';
 import { useCart } from './CartProvider';
 import { formatPaise } from '@/data/catalog';
+import { createWhatsAppOrderLink } from '@/lib/whatsapp';
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, updateQty, removeItem, subtotalPaise } = useCart();
@@ -113,13 +114,15 @@ export function CartDrawer() {
               <span className="uppercase tracking-[0.14em] font-bold text-iron-700">Subtotal (GST Incl.)</span>
               <span className="text-lg font-bold text-iron-900">{formatPaise(subtotalPaise)}</span>
             </div>
-            <Link
-              href="/checkout"
+            <a
+              href={createWhatsAppOrderLink(items)}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
               className="workshop-btn-primary w-full"
             >
-              Proceed to Dispatch <ArrowRight className="w-4 h-4" />
-            </Link>
+              Send Order on WhatsApp <MessageCircle className="w-4 h-4" />
+            </a>
           </div>
         )}
       </div>
