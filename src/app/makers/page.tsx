@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { MAKERS, CRAFT_PRODUCTS } from '@/data/catalog';
 
@@ -25,7 +26,7 @@ export default function MakersPage() {
               className="workshop-card overflow-hidden flex flex-col"
             >
               <div className="relative aspect-[4/3] bg-parchment-200 border-b-[3px] border-comic-ink">
-                <img src={maker.portrait} alt={maker.name} className="w-full h-full object-cover" />
+                <Image src={maker.portrait} alt={maker.name} width={800} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="w-full h-full object-cover" />
                 {maker.isOwner && (
                   <span className="absolute top-3 left-3 bg-brass-400 text-[#0D0F18] border-2 border-[#0D0F18] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] shadow-[2px_2px_0px_0px_#0D0F18]">
                     Founder &amp; Craftsman at CACo.

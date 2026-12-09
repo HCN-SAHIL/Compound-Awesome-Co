@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Hammer, Layers, Paintbrush, ShieldCheck, Wrench } from 'lucide-react';
 import { CRAFT_CATEGORIES, CRAFT_PRODUCTS, MAKERS } from '@/data/catalog';
@@ -56,9 +57,12 @@ export default function HomePage() {
           <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
             <div className="col-span-7 workshop-card p-2.5 relative flex flex-col justify-between">
               <div className="relative overflow-hidden border-2 border-comic-ink flex-1">
-                <img
+                <Image
                   src="/images/iron-man-mk1.jpg"
                   alt="Mk. I Hammered Cave-Forge Helm"
+                  width={700}
+                  height={700}
+                  sizes="(max-width: 1024px) 58vw, 360px"
                   className="w-full h-72 sm:h-80 object-cover"
                 />
                 <span className="absolute top-2 left-2 bg-brass-400 text-[#0D0F18] border-2 border-[#0D0F18] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_#0D0F18]">
@@ -74,9 +78,12 @@ export default function HomePage() {
             <div className="col-span-5 flex flex-col gap-4">
               <div className="workshop-card p-2 flex-1 flex flex-col justify-between">
                 <div className="relative overflow-hidden border-2 border-comic-ink">
-                  <img
+                  <Image
                     src="/images/batarang-kit.jpg"
                     alt="Gunmetal Batarang Armory Set"
+                    width={500}
+                    height={400}
+                    sizes="(max-width: 1024px) 42vw, 260px"
                     className="w-full h-32 sm:h-36 object-cover"
                   />
                   <span className="absolute top-2 left-2 bg-brass-400 text-[#0D0F18] border-2 border-[#0D0F18] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase">
@@ -89,9 +96,12 @@ export default function HomePage() {
               </div>
               <div className="workshop-card p-2 flex-1 flex flex-col justify-between">
                 <div className="relative overflow-hidden border-2 border-comic-ink">
-                  <img
+                  <Image
                     src="/images/custom-showcase.jpg"
                     alt="Custom workshop showcase"
+                    width={500}
+                    height={400}
+                    sizes="(max-width: 1024px) 42vw, 260px"
                     className="w-full h-32 sm:h-36 object-cover"
                   />
                   <span className="absolute top-2 left-2 bg-[#0055CC] text-white border-2 border-[#0D0F18] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase">
@@ -207,9 +217,12 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
           {MAKERS.map((m) => (
             <Link key={m.id} href={`/makers/${m.slug}`} className="workshop-card p-5 flex gap-4 items-start">
-              <img
+              <Image
                 src={m.portrait}
                 alt={m.name}
+                width={160}
+                height={160}
+                sizes="80px"
                 className="w-20 h-20 object-cover border-[2.5px] border-comic-ink shrink-0 shadow-[3px_3px_0px_0px_var(--comic-shadow)]"
               />
               <div className="space-y-1">

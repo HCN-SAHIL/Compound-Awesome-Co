@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
 import { useCart } from './CartProvider';
@@ -60,9 +61,12 @@ export function CartDrawer() {
                 key={`${item.productId}-${item.finish}`}
                 className="flex gap-4 bg-parchment-50 border-[2.5px] border-comic-ink p-3 shadow-[4px_4px_0px_0px_var(--comic-shadow)]"
               >
-                <img
+                <Image
                   src={item.image}
                   alt={item.name}
+                  width={160}
+                  height={160}
+                  sizes="80px"
                   className="w-20 h-20 object-cover border-2 border-comic-ink shrink-0"
                 />
                 <div className="flex-1 min-w-0">

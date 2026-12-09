@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Pencil, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import {
@@ -262,7 +263,7 @@ export function AdminCatalogManager() {
                 <Upload className="w-4 h-4" /> {newImage ? 'Change Photo' : 'Upload Photo'}
                 <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && readDataUrl(e.target.files[0], setNewImage)} className="hidden" />
               </label>
-              {newImage && <img src={newImage} alt="Preview" className="w-16 h-16 object-cover border-2 border-comic-ink" />}
+              {newImage && <Image src={newImage} alt="Preview" width={64} height={64} sizes="64px" className="w-16 h-16 object-cover border-2 border-comic-ink" />}
               <button type="submit" disabled={busy || !newImage} className="workshop-btn-primary ml-auto"><Plus className="w-4 h-4" /> Add Product</button>
             </div>
           </form>
@@ -273,7 +274,7 @@ export function AdminCatalogManager() {
               return (
                 <div key={p.id} className="workshop-card overflow-hidden flex flex-col">
                   <div className="relative aspect-[4/3] bg-parchment-200 border-b-[3px] border-comic-ink">
-                    <img src={isEditing ? editDraft.image : p.images[0]} alt={p.name} className="w-full h-full object-cover" />
+                    <Image src={isEditing ? editDraft.image : p.images[0]} alt={p.name} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="w-full h-full object-cover" />
                     <div className="absolute top-2 right-2 flex gap-1">
                       <button type="button" onClick={() => moveProduct(idx, -1)} className="bg-parchment-50 border-2 border-comic-ink p-1 text-iron-900" title="Move Up"><ArrowUp className="w-3.5 h-3.5" /></button>
                       <button type="button" onClick={() => moveProduct(idx, 1)} className="bg-parchment-50 border-2 border-comic-ink p-1 text-iron-900" title="Move Down"><ArrowDown className="w-3.5 h-3.5" /></button>
@@ -368,7 +369,7 @@ export function AdminCatalogManager() {
                 {(founder.cosplayShowcase ?? []).map((item, idx) => (
                   <div key={item.title + idx} className="flex items-center justify-between gap-2 border-2 border-comic-ink p-2 bg-parchment-100">
                     <div className="flex items-center gap-2 min-w-0">
-                      <img src={item.image} alt={item.title} className="w-10 h-10 object-cover border border-comic-ink shrink-0" />
+                      <Image src={item.image} alt={item.title} width={40} height={40} sizes="40px" className="w-10 h-10 object-cover border border-comic-ink shrink-0" />
                       <span className="font-mono text-xs font-bold truncate">{item.title}</span>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">

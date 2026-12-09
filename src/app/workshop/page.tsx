@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Hammer, Flame, Wrench, ArrowRight } from 'lucide-react';
 
@@ -20,9 +21,12 @@ export default function WorkshopPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div className="workshop-card p-2.5 bg-parchment-50">
-          <img
+          <Image
             src="/images/custom-showcase.jpg"
             alt="Inside Compound Awesome Co. workshop"
+            width={800}
+            height={640}
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="w-full h-80 object-cover border-[3px] border-comic-ink shadow-[5px_5px_0px_0px_var(--comic-shadow)]"
           />
         </div>

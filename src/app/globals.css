@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --font-comic: 'Bangers', Impact, 'Arial Black', sans-serif;
-    --font-serif: 'Bangers', Impact, 'Arial Black', sans-serif;
-    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', Consolas, monospace;
+    --font-comic: var(--font-bangers), Impact, 'Arial Black', sans-serif;
+    --font-serif: var(--font-bangers), Impact, 'Arial Black', sans-serif;
+    --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), Consolas, monospace;
 
     --bg-page: #fffdf4;
     --bg-panel: #ffffff;

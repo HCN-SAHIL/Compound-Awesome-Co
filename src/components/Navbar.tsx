@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingBag, Menu, X, User, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -32,9 +33,12 @@ export function Navbar() {
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <img
+          <Image
             src="/images/logo.png"
             alt="Compound Awesome Co."
+            width={176}
+            height={44}
+            sizes="176px"
             className="h-10 sm:h-11 w-auto object-contain invert dark:invert-0 group-hover:scale-105 transition-transform"
           />
           <span className="hidden md:block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-patina-600 border-l-2 border-comic-ink/30 pl-3">

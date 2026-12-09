@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export function Footer() {
@@ -6,7 +7,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2 space-y-4">
           <div className="flex items-center gap-4">
-            <img src="/images/logo.png" alt="Compound Awesome Co." className="h-12 w-auto object-contain" />
+            <Image src="/images/logo.png" alt="Compound Awesome Co." width={192} height={48} sizes="192px" className="h-12 w-auto object-contain" />
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-brass-400 border-l border-slate-700 pl-3">
               Awesomeness Formulated
             </p>
@@ -39,9 +40,12 @@ export function Footer() {
             Scan to message the workshop directly on WhatsApp for custom sizing, prop timelines, or bulk guild orders.
           </p>
           <div className="inline-block bg-white p-2 border-[3px] border-brass-400 shadow-[4px_4px_0px_0px_#D90429]">
-            <img
+            <Image
               src="/images/whatsapp-qr.jpg"
               alt="Compound Awesome Co. WhatsApp QR"
+              width={96}
+              height={96}
+              sizes="96px"
               className="w-24 h-24 object-cover"
             />
           </div>

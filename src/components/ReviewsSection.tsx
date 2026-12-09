@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { COLLECTOR_REVIEWS, CollectorReview } from '@/data/catalog';
@@ -43,7 +44,7 @@ export function ReviewsSection() {
         {reviews.map((rev) => (
           <div key={rev.id} className="workshop-card overflow-hidden flex flex-col">
             <div className="aspect-[4/3] bg-parchment-200 border-b-[3px] border-comic-ink">
-              <img src={rev.image} alt={rev.collector} className="w-full h-full object-cover" />
+              <Image src={rev.image} alt={rev.collector} width={800} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="w-full h-full object-cover" />
             </div>
             <div className="p-5 space-y-3 flex-1 flex flex-col justify-between bg-parchment-50">
               <p className="text-sm text-iron-800 italic leading-relaxed">“{rev.quote}”</p>

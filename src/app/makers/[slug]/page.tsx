@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Award, Briefcase, Sparkles, Wrench } from 'lucide-react';
@@ -23,9 +24,12 @@ export default async function MakerProfilePage({ params }: { params: Promise<{ s
       {/* Profile Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-parchment-50 border-[3px] border-comic-ink shadow-[6px_6px_0px_0px_var(--comic-shadow)] p-6 sm:p-8">
         <div className="lg:col-span-4">
-          <img
+          <Image
             src={maker.portrait}
             alt={maker.name}
+            width={700}
+            height={700}
+            sizes="(max-width: 1024px) 100vw, 33vw"
             className="w-full aspect-square object-cover border-[3px] border-comic-ink shadow-[4px_4px_0px_0px_var(--comic-shadow)]"
           />
         </div>
@@ -140,7 +144,7 @@ export default async function MakerProfilePage({ params }: { params: Promise<{ s
             {maker.cosplayShowcase.map((item) => (
               <div key={item.title} className="workshop-card overflow-hidden flex flex-col">
                 <div className="aspect-[4/3] bg-parchment-200 border-b-[3px] border-comic-ink">
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                  <Image src={item.image} alt={item.title} width={500} height={375} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="w-full h-full object-cover" />
                 </div>
                 <div className="p-4 space-y-1.5 bg-parchment-50 flex-1">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-patina-600">

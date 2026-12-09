@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Check, ShoppingBag, Ruler, Scale, Clock, Download, Hammer } from 'lucide-react';
@@ -21,9 +22,12 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
       <div className="lg:col-span-7 space-y-4">
         <div className="workshop-card p-3 bg-parchment-50">
           <div className="aspect-[4/3] bg-parchment-200 overflow-hidden border-[3px] border-comic-ink shadow-[5px_5px_0px_0px_var(--comic-shadow)]">
-            <img
+            <Image
               src={product.images[activeImage]}
               alt={product.name}
+              width={1000}
+              height={750}
+              sizes="(max-width: 1024px) 100vw, 58vw"
               className="w-full h-full object-cover"
             />
           </div>
@@ -39,7 +43,7 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
                   activeImage === idx ? 'border-rust-600' : 'border-parchment-300 opacity-75 hover:opacity-100'
                 }`}
               >
-                <img src={img} alt={`${product.name} angle ${idx + 1}`} className="w-full h-full object-cover" />
+                <Image src={img} alt={`${product.name} angle ${idx + 1}`} width={160} height={160} sizes="80px" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -158,9 +162,12 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
             href={`/makers/${maker.slug}`}
             className="flex items-center gap-4 bg-parchment-200/70 border-[3px] border-comic-ink shadow-[5px_5px_0px_0px_var(--comic-shadow)] p-4 hover:border-brass-500 transition-colors"
           >
-            <img
+            <Image
               src={maker.portrait}
               alt={maker.name}
+              width={112}
+              height={112}
+              sizes="56px"
               className="w-14 h-14 object-cover border-2 border-comic-ink shrink-0"
             />
             <div className="min-w-0">

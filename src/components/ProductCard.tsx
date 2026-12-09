@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { CraftProduct, MAKERS, formatPaise } from '@/data/catalog';
 
@@ -7,9 +8,12 @@ export function ProductCard({ product }: { product: CraftProduct }) {
   return (
     <Link href={`/shop/${product.slug}`} className="workshop-card group flex flex-col overflow-hidden">
       <div className="relative aspect-[4/3] bg-parchment-200 overflow-hidden border-b-[3px] border-comic-ink">
-        <img
+        <Image
           src={product.images[0]}
           alt={product.name}
+          width={800}
+          height={600}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300 ease-out"
         />
         {/* Comic Caption Box Badge */}

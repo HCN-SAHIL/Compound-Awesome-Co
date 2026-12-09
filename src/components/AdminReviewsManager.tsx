@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Pencil, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import { COLLECTOR_REVIEWS, CollectorReview } from '@/data/catalog';
@@ -137,7 +138,7 @@ export function AdminReviewsManager() {
             <Upload className="w-4 h-4" /> {image ? 'Change Photo' : 'Upload Review Photo'}
             <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0], setImage)} className="hidden" />
           </label>
-          {image && <img src={image} alt="Review preview" className="w-16 h-16 object-cover border-2 border-comic-ink" />}
+          {image && <Image src={image} alt="Review preview" width={64} height={64} sizes="64px" className="w-16 h-16 object-cover border-2 border-comic-ink" />}
           <button type="submit" disabled={busy || !image} className="workshop-btn-primary ml-auto"><Plus className="w-4 h-4" /> Publish Review</button>
         </div>
       </form>
@@ -148,7 +149,7 @@ export function AdminReviewsManager() {
           return (
             <div key={rev.id} className="workshop-card overflow-hidden flex flex-col">
               <div className="relative aspect-[4/3] bg-parchment-200 border-b-[3px] border-comic-ink">
-                <img src={isEditing ? editDraft.image : rev.image} alt={rev.collector} className="w-full h-full object-cover" />
+                <Image src={isEditing ? editDraft.image : rev.image} alt={rev.collector} width={800} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="w-full h-full object-cover" />
                 <div className="absolute top-2 right-2 flex gap-1">
                   <button type="button" onClick={() => moveReview(idx, -1)} className="bg-parchment-50 border-2 border-comic-ink p-1 text-iron-900"><ArrowUp className="w-3.5 h-3.5" /></button>
                   <button type="button" onClick={() => moveReview(idx, 1)} className="bg-parchment-50 border-2 border-comic-ink p-1 text-iron-900"><ArrowDown className="w-3.5 h-3.5" /></button>
