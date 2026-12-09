@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { Hammer, MessageCircle } from 'lucide-react';
-import { createWhatsAppContactLink } from '@/lib/whatsapp';
+import { Hammer } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -34,7 +33,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-slate-300">
             <li><Link href="/shop" className="hover:text-brass-400 transition-colors">Ready-Made Bench</Link></li>
             <li><Link href="/commissions" className="hover:text-brass-400 transition-colors">Request Custom Commission</Link></li>
-            <li><Link href="/checkout" className="hover:text-brass-400 transition-colors">Order via WhatsApp</Link></li>
+            <li><Link href="/checkout" className="hover:text-brass-400 transition-colors">Satchel &amp; Checkout</Link></li>
             <li><Link href="/admin" className="hover:text-brass-400 transition-colors">Forge Ledger (Admin)</Link></li>
           </ul>
         </div>
@@ -51,14 +50,6 @@ export function Footer() {
               className="w-24 h-24 object-cover"
             />
           </div>
-          <a
-            href={createWhatsAppContactLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="workshop-btn-secondary w-fit text-white border-brass-400 hover:bg-brass-400 hover:text-[#0D0F18]"
-          >
-            <MessageCircle className="w-4 h-4" /> Message the workshop
-          </a>
         </div>
       </div>
 

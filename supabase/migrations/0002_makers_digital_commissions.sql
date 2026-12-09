@@ -126,7 +126,7 @@ create policy "Shipping zones publicly readable"
 -- 7. Commission quotes & progress messages
 create table if not exists public.commission_quotes (
   id uuid primary key default gen_random_uuid(),
-  quote_id uuid not null references public.quotes(id) on delete cascade,
+  quote_id uuid not null references public.custom_quotes(id) on delete cascade,
   maker_id uuid references public.makers(id) on delete set null,
   total_amount_paise int not null check (total_amount_paise > 0),
   deposit_amount_paise int not null check (deposit_amount_paise > 0),
@@ -136,7 +136,7 @@ create table if not exists public.commission_quotes (
 
 create table if not exists public.commission_messages (
   id uuid primary key default gen_random_uuid(),
-  quote_id uuid not null references public.quotes(id) on delete cascade,
+  quote_id uuid not null references public.custom_quotes(id) on delete cascade,
   author_id uuid references auth.users(id) on delete set null,
   body text not null,
   attachments jsonb not null default '[]',
@@ -151,7 +151,7 @@ create policy "Admins and quote owners read commission quotes"
   using (
     public.is_admin()
     or exists (
-      select 1 from public.quotes q
+      select 1 from public.custom_quotes q
       where q.id = commission_quotes.quote_id and q.user_id = auth.uid()
     )
   );
@@ -161,7 +161,7 @@ create policy "Admins and quote owners read commission messages"
   using (
     public.is_admin()
     or exists (
-      select 1 from public.quotes q
+      select 1 from public.custom_quotes q
       where q.id = commission_messages.quote_id and q.user_id = auth.uid()
     )
   );
