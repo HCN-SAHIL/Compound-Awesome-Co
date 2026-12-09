@@ -1,7 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { createWhatsAppContactLink } from '@/lib/whatsapp';
+
+const COMPANY_INSTAGRAM_URL =
+  'https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA==';
 
 export function Footer() {
+  const whatsappUrl = createWhatsAppContactLink();
+
   return (
     <footer className="bg-[#0D0F18] text-slate-100 border-t-4 border-brass-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
@@ -21,6 +27,22 @@ export function Footer() {
             <span className="bg-brass-400 border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#D90429]">Small-Batch Forge</span>
             <span className="bg-brass-400 border-2 border-black px-2.5 py-1 shadow-[2px_2px_0px_0px_#D90429]">Ships Across India</span>
           </div>
+          <div className="pt-2 flex flex-wrap gap-3 text-xs font-mono">
+            <a
+              href={COMPANY_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-rust-600 hover:bg-rust-700 text-white border-2 border-black px-3 py-1.5 font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_#FFD100]"
+            >
+              Instagram @compound_awesome_co →
+            </a>
+            <a
+              href="mailto:compoundawesomeco.2025@gmail.com"
+              className="bg-slate-800 hover:bg-slate-700 text-brass-400 border-2 border-brass-400 px-3 py-1.5 font-bold"
+            >
+              compoundawesomeco.2025@gmail.com
+            </a>
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -37,9 +59,15 @@ export function Footer() {
         <div className="space-y-3">
           <h4 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brass-400">Direct Bench Line</h4>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Scan to message the workshop directly on WhatsApp for custom sizing, prop timelines, or bulk guild orders.
+            Scan or click to message the workshop directly on WhatsApp (+91 77382 60440) for custom sizing, prop timelines, or orders.
           </p>
-          <div className="inline-block bg-white p-2 border-[3px] border-brass-400 shadow-[4px_4px_0px_0px_#D90429]">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-white p-2 border-[3px] border-brass-400 shadow-[4px_4px_0px_0px_#D90429] hover:scale-[1.02] transition-transform"
+            title="Message Compound Awesome Co. on WhatsApp"
+          >
             <Image
               src="/images/whatsapp-qr.jpg"
               alt="Compound Awesome Co. WhatsApp QR"
@@ -48,6 +76,16 @@ export function Footer() {
               sizes="96px"
               className="w-24 h-24 object-cover"
             />
+          </a>
+          <div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-emerald-500 hover:bg-emerald-600 text-[#0D0F18] border-2 border-black px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider shadow-[3px_3px_0px_0px_#FFD100]"
+            >
+              Chat on WhatsApp →
+            </a>
           </div>
         </div>
       </div>

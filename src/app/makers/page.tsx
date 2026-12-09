@@ -14,6 +14,24 @@ export default function MakersPage() {
           Meet the Founder &amp; Craftsman at CACo. alongside our independent sculptors, finishers, and mechanical
           drafters. Open any profile to inspect their resume, cosplay showcase, wins, and bench pieces.
         </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <a
+            href="https://www.instagram.com/neerav_skywalker_?bqrl=MTA1aTRxNGtocm16NQ=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="workshop-btn-primary"
+          >
+            Open Co-Founder Instagram (@neerav_skywalker_) →
+          </a>
+          <a
+            href="https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="workshop-btn-secondary"
+          >
+            CACo. Official Instagram (@compound_awesome_co) →
+          </a>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-7">

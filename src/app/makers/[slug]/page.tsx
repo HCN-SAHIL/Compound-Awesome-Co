@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Award, Briefcase, Sparkles, Wrench } from 'lucide-react';
 import { CRAFT_PRODUCTS, MAKERS } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
+import { FounderSpotlight } from '@/components/FounderSpotlight';
 
 export default async function MakerProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -56,12 +57,24 @@ export default async function MakerProfilePage({ params }: { params: Promise<{ s
                 rel="noopener noreferrer"
                 className="workshop-btn-secondary"
               >
-                Open Co-Founder Profile →
+                Open Co-Founder Profile (@neerav_skywalker_) →
+              </a>
+            )}
+            {maker.companyInstagramUrl && (
+              <a
+                href={maker.companyInstagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="workshop-btn-secondary"
+              >
+                CACo. Instagram (@compound_awesome_co) →
               </a>
             )}
           </div>
         </div>
       </div>
+
+      {maker.isOwner && <FounderSpotlight />}
 
       {/* Resume-Like Craftsman Dossier */}
       {maker.resume && (

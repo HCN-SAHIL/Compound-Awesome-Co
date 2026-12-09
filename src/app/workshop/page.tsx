@@ -24,10 +24,10 @@ export default function WorkshopPage() {
           <Image
             src="/images/custom-showcase.jpg"
             alt="Inside Compound Awesome Co. workshop"
-            width={800}
-            height={640}
+            width={405}
+            height={720}
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="w-full h-80 object-cover border-[3px] border-comic-ink shadow-[5px_5px_0px_0px_var(--comic-shadow)]"
+            className="w-full h-auto object-contain border-[3px] border-comic-ink shadow-[5px_5px_0px_0px_var(--comic-shadow)]"
           />
         </div>
         <div className="space-y-4 text-sm sm:text-base text-iron-800 leading-relaxed">

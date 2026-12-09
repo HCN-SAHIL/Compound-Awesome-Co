@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
 import { useCart } from '@/components/CartProvider';
 import { formatPaise } from '@/data/catalog';
+import { createWhatsAppOrderLink } from '@/lib/whatsapp';
 
 export default function CheckoutPage() {
   const { items, subtotalPaise, clearCart } = useCart();
@@ -233,6 +234,15 @@ export default function CheckoutPage() {
             <button type="submit" disabled={loading} className="workshop-btn-primary w-full">
               {loading ? 'Processing...' : 'Confirm & Place Order'}
             </button>
+
+            <a
+              href={createWhatsAppOrderLink(items)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="workshop-btn-secondary w-full text-center block"
+            >
+              Order via WhatsApp (+91 77382 60440) →
+            </a>
 
             <p className="font-mono text-[10px] text-iron-700 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-patina-600" />

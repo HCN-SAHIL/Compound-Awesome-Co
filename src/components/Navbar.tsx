@@ -69,11 +69,11 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             className="inline-flex items-center gap-1.5 border-[2.5px] border-comic-ink bg-parchment-200 px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
-            aria-label={darkMode ? 'Switch to normal mode' : 'Switch to dark mode'}
-            title={darkMode ? 'Switch to Normal Mode' : 'Switch to Dark Mode'}
+            aria-label={darkMode ? 'Switch to Boomer Mode (Light)' : 'Switch to GenZ Mode (Dark)'}
+            title={darkMode ? 'Back to Boomer Mode (Light)' : 'Go GenZ Mode (Dark)'}
           >
             {darkMode ? <Sun className="w-4 h-4 text-brass-400" /> : <Moon className="w-4 h-4 text-iron-900" />}
-            <span className="hidden sm:inline">{darkMode ? 'Normal' : 'Dark'}</span>
+            <span className="hidden sm:inline">{darkMode ? 'BOOMER' : 'GENZ'}</span>
           </button>
 
           <button

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
 import { useCart } from './CartProvider';
 import { formatPaise } from '@/data/catalog';
+import { createWhatsAppOrderLink } from '@/lib/whatsapp';
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, updateQty, removeItem, subtotalPaise } = useCart();
@@ -124,6 +125,14 @@ export function CartDrawer() {
             >
               Proceed to Dispatch <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href={createWhatsAppOrderLink(items)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="workshop-btn-secondary w-full text-center"
+            >
+              Order via WhatsApp (+91 77382 60440) →
+            </a>
           </div>
         )}
       </div>

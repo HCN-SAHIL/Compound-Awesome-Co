@@ -4,12 +4,16 @@ import { ArrowRight, Hammer, Layers, Paintbrush, ShieldCheck, Wrench } from 'luc
 import { CRAFT_CATEGORIES, CRAFT_PRODUCTS, MAKERS } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { ReviewsSection } from '@/components/ReviewsSection';
+import { FounderSpotlight } from '@/components/FounderSpotlight';
+import { LookbookSection } from '@/components/LookbookSection';
+import { DropEventBanner } from '@/components/DropEventBanner';
 
 export default function HomePage() {
   const featured = CRAFT_PRODUCTS.filter((p) => p.featured).slice(0, 6);
 
   return (
     <div>
+      <DropEventBanner />
       {/* HERO: Superhero Comic-Panel Spread */}
       <section className="relative border-b-[3px] border-comic-ink bg-parchment-100 comic-halftone overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -55,7 +59,7 @@ export default function HomePage() {
 
           {/* 3-Panel Comic Page Spread */}
           <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
-            <div className="col-span-7 workshop-card p-2.5 relative flex flex-col justify-between">
+            <div className="col-span-7 workshop-card comic-float p-2.5 relative flex flex-col justify-between">
               <div className="relative overflow-hidden border-2 border-comic-ink flex-1">
                 <Image
                   src="/images/iron-man-mk1.jpg"
@@ -71,12 +75,12 @@ export default function HomePage() {
               </div>
               <div className="pt-2.5 pb-1 px-1 flex justify-between items-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-iron-900">
                 <span>Mk. I Iron-Oxide Helm</span>
-                <span className="bg-rust-600 text-white px-2 py-0.5 border border-comic-ink">Cosplay Props</span>
+                <span className="bg-rust-600 text-white px-2 py-0.5 border border-comic-ink">Collectibles</span>
               </div>
             </div>
 
             <div className="col-span-5 flex flex-col gap-4">
-              <div className="workshop-card p-2 flex-1 flex flex-col justify-between">
+              <div className="workshop-card comic-float-delayed p-2 flex-1 flex flex-col justify-between">
                 <div className="relative overflow-hidden border-2 border-comic-ink">
                   <Image
                     src="/images/batarang-kit.jpg"
@@ -209,9 +213,27 @@ export default function HomePage() {
             </span>
             <h2 className="font-comic text-3xl sm:text-4xl text-iron-900 mt-2">Founder &amp; Partner Benches</h2>
           </div>
-          <Link href="/makers" className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-rust-600 hover:underline decoration-2">
-            Open Craftsman Profile →
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-brass-400 text-[#0D0F18] border-2 border-[#0D0F18] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] shadow-[2px_2px_0px_0px_#0D0F18] hover:bg-rust-600 hover:text-white transition-colors"
+            >
+              @compound_awesome_co →
+            </a>
+            <a
+              href="https://www.instagram.com/neerav_skywalker_?bqrl=MTA1aTRxNGtocm16NQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-parchment-50 text-iron-900 border-2 border-comic-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] shadow-[2px_2px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] transition-colors"
+            >
+              Co-Founder IG →
+            </a>
+            <Link href="/makers" className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-rust-600 hover:underline decoration-2">
+              Open Craftsman Profile →
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
@@ -234,7 +256,12 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+
+        <FounderSpotlight />
       </section>
+
+      {/* SEPARATE COLLAPSIBLE LOOKBOOK */}
+      <LookbookSection />
 
       {/* CRAFTSMANSHIP PROCESS */}
       <section id="craft" className="bg-parchment-200 comic-halftone border-y-[3px] border-comic-ink my-8 py-16">

@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Upload, FileCheck2, AlertCircle, Hammer } from 'lucide-react';
 import { validateUploadFile } from '@/lib/upload-validation';
 import { ModelPreviewSlot } from '@/components/ModelPreviewSlot';
+import { createWhatsAppCommissionLink } from '@/lib/whatsapp';
+import { CommissionEstimator } from '@/components/CommissionEstimator';
 
 export default function CommissionsPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -58,6 +60,17 @@ export default function CommissionsPage() {
         </p>
       </div>
 
+      <CommissionEstimator
+        onApply={({ category, finish, summary }) =>
+          setForm((prev) => ({
+            ...prev,
+            category,
+            finish,
+            notes: prev.notes ? `${summary}\n${prev.notes}` : summary,
+          }))
+        }
+      />
+
       {submitted ? (
         <div className="workshop-card p-8 bg-parchment-50 space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-patina-600">
@@ -73,16 +86,29 @@ export default function CommissionsPage() {
             <span className="font-mono">{form.email}</span> / WhatsApp within 24 hours with a breakdown of print
             time, sanding, and dispatch.
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmitted(false);
-              setFile(null);
-            }}
-            className="workshop-btn-secondary"
-          >
-            Submit Another Request
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={createWhatsAppCommissionLink({
+                ...form,
+                fileName: file?.name,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="workshop-btn-primary"
+            >
+              Send Details on WhatsApp (+91 77382 60440) →
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                setFile(null);
+              }}
+              className="workshop-btn-secondary"
+            >
+              Submit Another Request
+            </button>
+          </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -187,9 +213,22 @@ export default function CommissionsPage() {
               />
             </div>
 
-            <button type="submit" className="workshop-btn-primary w-full">
-              Send Commission to the Bench
-            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="submit" className="workshop-btn-primary w-full">
+                Send Commission to the Bench
+              </button>
+              <a
+                href={createWhatsAppCommissionLink({
+                  ...form,
+                  fileName: file?.name,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="workshop-btn-secondary w-full text-center"
+              >
+                Send on WhatsApp →
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-5 space-y-6">

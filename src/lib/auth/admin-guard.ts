@@ -1,17 +1,25 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
+const DEFAULT_ADMIN_EMAILS = [
+  'compoundawesomeco.2025@gmail.com',
+  'nightmarex786@gmail.com',
+  'sahilmrshaikh.edu@gmail.com',
+];
+
 export function isAllowedAdminEmail(email?: string | null): boolean {
-  const configured = process.env.ADMIN_ALLOWED_EMAIL?.trim().toLowerCase();
-  if (!configured) return true;
   if (!email) return false;
-  return email.trim().toLowerCase() === configured;
+  const raw = process.env.ADMIN_ALLOWED_EMAIL?.trim();
+  const allowed = raw
+    ? raw.split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
+    : DEFAULT_ADMIN_EMAILS;
+  return allowed.includes(email.trim().toLowerCase());
 }
 
 export async function requireAdmin(options?: { requireMfa?: boolean }) {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    redirect('/account');
+    redirect('/login?next=/admin');
   }
   const {
     data: { user },
@@ -22,7 +30,7 @@ export async function requireAdmin(options?: { requireMfa?: boolean }) {
     redirect('/login?next=/admin');
   }
 
-  // Restrict admin access exclusively to the configured founder/admin email
+  // Restrict admin access exclusively to configured founder/developer admin emails
   if (!isAllowedAdminEmail(user.email)) {
     redirect('/');
   }

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Check, ShoppingBag, Ruler, Scale, Clock, Download, Hammer } from 'lucide-react';
 import { CraftProduct, MAKERS, formatPaise } from '@/data/catalog';
+import { createWhatsAppOrderLink } from '@/lib/whatsapp';
 import { useCart } from './CartProvider';
 import { ModelPreviewSlot } from './ModelPreviewSlot';
 
@@ -46,6 +47,28 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
                 <Image src={img} alt={`${product.name} angle ${idx + 1}`} width={160} height={160} sizes="80px" className="w-full h-full object-cover" />
               </button>
             ))}
+          </div>
+        )}
+
+        {product.videoUrl && (
+          <div className="workshop-card p-3 bg-parchment-50 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-rust-600">
+                Workbench Reel · @compound_awesome_co
+              </span>
+              <span className="font-mono text-[10px] uppercase text-iron-700">Live Wear Test</span>
+            </div>
+            <div className="border-[3px] border-comic-ink bg-black overflow-hidden shadow-[4px_4px_0px_0px_var(--comic-shadow)]">
+              <video
+                src={product.videoUrl}
+                poster={product.images[0]}
+                controls
+                playsInline
+                muted
+                loop
+                className="w-full max-h-[420px] object-contain mx-auto"
+              />
+            </div>
           </div>
         )}
 
@@ -149,12 +172,31 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
           </button>
         </div>
 
-        <Link
-          href="/commissions"
-          className="workshop-btn-secondary w-full text-center"
-        >
-          <Hammer className="w-4 h-4" /> Ask for a Custom Version
-        </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <Link
+            href="/commissions"
+            className="workshop-btn-secondary w-full text-center"
+          >
+            <Hammer className="w-4 h-4" /> Ask for a Custom Version
+          </Link>
+          <a
+            href={createWhatsAppOrderLink([
+              {
+                name: product.name,
+                sku: product.sku,
+                slug: product.slug,
+                finish,
+                quantity: qty,
+                unitPricePaise: product.pricePaise,
+              },
+            ])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="workshop-btn-secondary w-full text-center"
+          >
+            Order on WhatsApp →
+          </a>
+        </div>
 
         {/* Maker Card */}
         {maker && (

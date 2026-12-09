@@ -45,6 +45,7 @@ export interface MakerProfile {
   portrait: string;
   isOwner?: boolean;
   externalProfileUrl?: string;
+  companyInstagramUrl?: string;
   resume?: MakerResume;
   cosplayShowcase?: CosplayShowcaseItem[];
   wins?: MakerWinItem[];
@@ -69,6 +70,7 @@ export interface CraftProduct {
   materialDefault: string;
   finishes: string[];
   images: string[];
+  videoUrl?: string;
   featured?: boolean;
   leadTimeDays: string;
 }
@@ -105,9 +107,10 @@ export const MAKERS: MakerProfile[] = [
     location: 'Mumbai, IN',
     story:
       'Founder & Craftsman at CACo., bridging mechanical CAD precision with old-world hand weathering. Every helm, clamp, and scale hull is sanded, oil-washed, and sealed on the main workbench.',
-    portrait: '/images/caleb-cosplay.jpg',
+    portrait: '/images/founder-portrait.jpg',
     isOwner: true,
     externalProfileUrl: 'https://www.instagram.com/neerav_skywalker_?bqrl=MTA1aTRxNGtocm16NQ==',
+    companyInstagramUrl: 'https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA==',
     resume: {
       summary:
         'Founder & Lead Craftsman at Compound Awesome Co. (CACo.), specializing in wearable superhero cosplay props, structural 3D printing, multi-stage iron-oxide weathering, and bespoke mechanical commissions.',
@@ -144,28 +147,82 @@ export const MAKERS: MakerProfile[] = [
     },
     cosplayShowcase: [
       {
-        title: 'Mk. I Hammered Cave-Forge Helm',
-        role: 'Wearable Hero Prop · Hand-Patinated',
-        image: '/images/iron-man-mk1.jpg',
-        notes: 'Full wearable helmet with hammered steel texture, soot grime, and iron-oxide weathering.',
+        title: 'Superman — Comic Con Floor Build',
+        role: 'Founder Cosplay · Full Suit & Crest',
+        image: '/images/founder-portrait.jpg',
+        notes: 'Custom sculpted emblem, textured paneling, and tailored cape built for convention wear.',
       },
       {
-        title: 'Convention Cosplay Field Build',
-        role: 'Founder Cosplay Showcase',
+        title: 'Guy Gardner / Green Lantern — Navi Mumbai Comic Con',
+        role: 'Founder Cosplay · Custom Ring & Power Bat',
+        image: '/images/founder-green-lantern.jpg',
+        notes: '3D-printed translucent emerald power bat, sculpted chest crest, and weathered armor plates.',
+      },
+      {
+        title: 'Anakin Skywalker — Comic Con India',
+        role: 'Founder Cosplay · Lightsaber & Gauntlets',
+        image: '/images/founder-anakin.jpg',
+        notes: 'Custom machined-look hilt, sculpted leather-finish gauntlets, and screen-accurate silhouette.',
+      },
+      {
+        title: 'Armored Dark Knight — Studio Smoke Shoot',
+        role: 'Founder Cosplay · Cowl & Chestplate',
+        image: '/images/founder-batman.jpg',
+        notes: 'Hand-sanded cowl and articulated chest armor finished in matte tactical gunmetal.',
+      },
+      {
+        title: 'Kryptonite Variant — Studio Character Shoot',
+        role: 'Founder Cosplay · Lighting & Crest Detail',
+        image: '/images/founder-superman-kryptonite.jpg',
+        notes: 'Detailed chest emblem and reinforced seam lines tested under dramatic studio lighting.',
+      },
+      {
+        title: 'Anakin Studio Action Pose',
+        role: 'Founder Cosplay · Lightsaber & Bracers',
+        image: '/images/founder-anakin-studio.jpg',
+        notes: 'Custom buckle bracers and illuminated saber build.',
+      },
+      {
+        title: 'Dark Knight — Gotham Fog Shoot',
+        role: 'Founder Cosplay · Cowl & Cape Silhouette',
+        image: '/images/founder-batman-fog.jpg',
+        notes: 'Full-body armored silhouette shot in atmospheric convention fog.',
+      },
+      {
+        title: 'Superman — Convention Runway Walk',
+        role: 'Founder Cosplay · Stage Showcase',
+        image: '/images/founder-superman-runway.jpg',
+        notes: 'Tailored red-and-blue suit and sculpted crest tested live on the Comic Con runway.',
+      },
+      {
+        title: 'Dark Knight — Silhouette Lens Flare',
+        role: 'Founder Cosplay · Cowl Profile',
+        image: '/images/founder-batman-flare.jpg',
+        notes: 'Clean cowl ear geometry and armored shoulder silhouette under backlight.',
+      },
+      {
+        title: 'Man of Steel — Studio Side Profile',
+        role: 'Founder Cosplay · Relief Crest Detail',
+        image: '/images/founder-superman-profile.jpg',
+        notes: 'Close-up of raised chest crest relief and multi-panel seam tailoring.',
+      },
+      {
+        title: 'Anakin Skywalker — Force Reach',
+        role: 'Founder Cosplay · Saber & Bracers',
+        image: '/images/founder-anakin-force.jpg',
+        notes: 'Red-black studio frame showcasing articulated glove & bracer detailing.',
+      },
+      {
+        title: 'Kryptonite Variant — Stage Roar',
+        role: 'Founder Cosplay · Expressive Character Shoot',
+        image: '/images/founder-superman-roar.jpg',
+        notes: 'Green studio lighting highlighting fabric texture and sculpted belt buckle.',
+      },
+      {
+        title: 'Custom Masked Cosplayer Build (Client)',
+        role: 'Cosplay Client Showcase',
         image: '/images/caleb-cosplay.jpg',
-        notes: 'Tested on the convention floor for durability, comfort, and camera-ready metallic finish.',
-      },
-      {
-        title: 'Sovereign Iron Faceplate',
-        role: 'Brushed Steel & Soot Finish',
-        image: '/images/dr-doom-faceplate.jpg',
-        notes: 'Wearable faceplate sculpted and finished with deep recessed oil washes.',
-      },
-      {
-        title: 'Gunmetal Batarang Armory Set',
-        role: 'Carbon-PETG Tactical Props',
-        image: '/images/batarang-kit.jpg',
-        notes: 'Precision-sliced prop trio with graphite edge-wear and magnetic display rack.',
+        notes: 'Prop crafted by Compound Awesome Co. for a cosplay client — worn on the convention floor with durable camera-ready weathering.',
       },
     ],
     wins: [
@@ -219,7 +276,7 @@ export const CRAFT_PRODUCTS: CraftProduct[] = [
     sku: 'CAC-PROP-MK1',
     slug: 'iron-man-mk1-helm',
     name: 'Mk. I Hammered Cave-Forge Helm',
-    category: 'Cosplay Props',
+    category: 'Collectibles',
     makerSlug: 'compound-awesome-forge',
     kind: 'physical',
     fulfilment: 'made_to_order',
@@ -464,6 +521,30 @@ export const CRAFT_PRODUCTS: CraftProduct[] = [
     materialDefault: 'UV Fine-Detail Resin',
     finishes: ['Hand-Painted', 'Warm Terracotta Wash'],
     images: ['/images/rumi-collectible.jpg'],
+    leadTimeDays: '5–7 days',
+  },
+  {
+    id: '11111111-1111-4111-8111-111111111112',
+    sku: 'CAC-PROP-WEBS',
+    slug: 'tactical-web-shooter-gauntlet-pair',
+    name: 'Mechanical Web-Shooter Wrist Gauntlets (Pair)',
+    category: 'Cosplay Props',
+    makerSlug: 'compound-awesome-forge',
+    kind: 'physical',
+    fulfilment: 'made_to_order',
+    editionLabel: 'Wearable Pair · Custom Strap',
+    shortDescription: 'Brushed silver articulated wrist gauntlets with crimson tension-rod detailing and adjustable velcro straps.',
+    story:
+      'Engineered for convention wear and wrist articulation. Each pair features multi-part silver-metallic housings, crimson accent rods, and heavy-duty woven nylon wrist straps.',
+    pricePaise: 289900,
+    compareAtPaise: 349900,
+    dimensionsMm: '135 × 95 × 38 mm (per unit)',
+    weightGrams: 240,
+    materialDefault: 'Tough PLA+ Metallic Silver + Nylon Strap',
+    finishes: ['Brushed Silver & Crimson', 'Weathered Gunmetal', 'Primed Kit (DIY Paint)'],
+    images: ['/images/web-shooter-gauntlet.jpg', '/images/web-shooter-strap.jpg'],
+    videoUrl: '/videos/web-shooter-reel.mp4',
+    featured: true,
     leadTimeDays: '5–7 days',
   },
 ];

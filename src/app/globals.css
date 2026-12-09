@@ -132,3 +132,66 @@
     background-size: 10px 10px;
   }
 }
+
+
+@keyframes comicFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes comicBadgePulse {
+  0%, 100% { transform: rotate(-1deg) scale(1); }
+  50% { transform: rotate(1deg) scale(1.03); }
+}
+
+@keyframes comicSlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.comic-float {
+  animation: comicFloat 5.5s ease-in-out infinite;
+}
+
+.comic-float-delayed {
+  animation: comicFloat 6.5s ease-in-out 1.2s infinite;
+}
+
+.comic-badge-pulse {
+  animation: comicBadgePulse 3.8s ease-in-out infinite;
+}
+
+.comic-reveal {
+  animation: comicSlideIn 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-float, .comic-float-delayed, .comic-badge-pulse, .comic-reveal {
+    animation: none !important;
+  }
+}
+
+
+@keyframes comicMarquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes comicKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+
+.comic-marquee {
+  animation: comicMarquee 26s linear infinite;
+}
+
+.comic-kenburns {
+  animation: comicKenBurns 4.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-marquee, .comic-kenburns {
+    animation: none !important;
+  }
+}
