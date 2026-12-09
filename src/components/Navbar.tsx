@@ -12,11 +12,13 @@ export function Navbar() {
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem('cac_theme') : null;
-    if (saved === 'dark') {
-      document.documentElement.classList.add('dark');
-      setDarkMode(true);
-    }
+    queueMicrotask(() => {
+      const saved = typeof window !== 'undefined' ? localStorage.getItem('cac_theme') : null;
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        setDarkMode(true);
+      }
+    });
   }, []);
 
   const toggleTheme = () => {

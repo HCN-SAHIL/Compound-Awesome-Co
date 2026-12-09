@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ShieldCheck, Mail, Lock } from 'lucide-react';
 import { createBrowserClient } from '@supabase/ssr';
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState('compoundawesomeco.2025@gmail.com');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export default function LoginPage() {
         setError(authError.message);
       } else {
         setStatus('Signed in! Redirecting to Admin Control Panel...');
-        window.location.href = '/admin';
+        router.push('/admin');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in');

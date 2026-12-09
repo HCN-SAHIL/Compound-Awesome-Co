@@ -45,7 +45,7 @@ function isRateLimited(key: string, limit: number, windowMs: number): boolean {
   return false;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const response = NextResponse.next();
 
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');

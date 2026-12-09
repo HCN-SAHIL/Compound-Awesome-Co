@@ -30,10 +30,9 @@ function getWhatsAppNumber(): string {
     : DEFAULT_WHATSAPP_NUMBER;
 }
 
-export function createWhatsAppContactLink(): string {
-  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(
-    'Hello Compound Awesome Co.! I would like to enquire about a piece on your workbench.'
-  )}`;
+export function createWhatsAppContactLink(message?: string): string {
+  const text = message ?? 'Hello Compound Awesome Co.! I would like to enquire about a piece on your workbench.';
+  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
 }
 
 export function createWhatsAppOrderLink(items: WhatsAppOrderItem[]): string {
