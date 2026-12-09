@@ -1,18 +1,16 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
-const DEFAULT_ADMIN_EMAILS = [
-  'compoundawesomeco.2025@gmail.com',
-  'nightmarex786@gmail.com',
-  'sahilmrshaikh.edu@gmail.com',
-];
-
 export function isAllowedAdminEmail(email?: string | null): boolean {
   if (!email) return false;
   const raw = process.env.ADMIN_ALLOWED_EMAIL?.trim();
+  if (!raw) return false;
+
   const allowed = raw
-    ? raw.split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
-    : DEFAULT_ADMIN_EMAILS;
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+
   return allowed.includes(email.trim().toLowerCase());
 }
 

@@ -8,7 +8,7 @@ import { createBrowserClient } from '@supabase/ssr';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('compoundawesomeco.2025@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,7 +56,7 @@ export default function LoginPage() {
           </span>
           <h1 className="font-comic text-3xl text-iron-900">Founder Sign-In</h1>
           <p className="text-xs text-iron-700 font-mono">
-            Restricted to authorized admin emails (<span className="font-bold">compoundawesomeco.2025@gmail.com</span>, <span className="font-bold">nightmarex786@gmail.com</span>, &amp; <span className="font-bold">sahilmrshaikh.edu@gmail.com</span>).
+            Restricted to configured authorized administrators.
           </p>
         </div>
 
