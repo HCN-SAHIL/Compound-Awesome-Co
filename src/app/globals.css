@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-comic: 'Bangers', Impact, 'Arial Black', sans-serif;
+    --font-serif: 'Bangers', Impact, 'Arial Black', sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+    --bg-page: #fffdf4;
+    --bg-panel: #ffffff;
+    --bg-cream: #fff4c7;
+    --border-subtle: #0d0f18;
+    --border-input: #0d0f18;
+    --text-ink: #0d0f18;
+    --text-body: #181b29;
+    --text-muted: #2a2f45;
+    --gold-accent: #a36a00;
+    --cobalt-accent: #0055cc;
+    --comic-border: #0d0f18;
+    --comic-shadow: #0d0f18;
+    --halftone-dot: rgba(13, 15, 24, 0.09);
+  }
+
+  html.dark {
+    --bg-page: #0b0e17;
+    --bg-panel: #141929;
+    --bg-cream: #1d253b;
+    --border-subtle: #e2e8f0;
+    --border-input: #94a3b8;
+    --text-ink: #f8fafc;
+    --text-body: #e2e8f0;
+    --text-muted: #cbd5e1;
+    --gold-accent: #ffd100;
+    --cobalt-accent: #38bdf8;
+    --comic-border: #e2e8f0;
+    --comic-shadow: #000000;
+    --halftone-dot: rgba(255, 209, 0, 0.12);
+  }
+
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-ink);
+    background-image:
+      radial-gradient(var(--halftone-dot) 1.1px, transparent 1.1px),
+      linear-gradient(180deg, rgba(255, 209, 0, 0.03) 0%, rgba(0, 85, 204, 0.03) 100%);
+    background-size: 16px 16px, 100% 100%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0.03em;
+  }
+
+  ::selection {
+    background-color: #ffd100;
+    color: #0d0f18;
+  }
+}
+
+@layer components {
+  /* Comic Panel Card — thick ink border + hard offset comic shadow */
+  .workshop-card {
+    background-color: var(--bg-panel);
+    border: 3px solid var(--comic-border);
+    box-shadow: 6px 6px 0px 0px var(--comic-shadow);
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .workshop-card:hover {
+    box-shadow: 9px 9px 0px 0px #d90429;
+    @apply -translate-x-0.5 -translate-y-0.5;
+  }
+
+  /* Story / Spec Comic Panel */
+  .stitched-panel {
+    background-color: var(--bg-panel);
+    border: 3px solid var(--comic-border);
+    box-shadow: 5px 5px 0px 0px var(--comic-shadow);
+    @apply p-6;
+  }
+
+  /* Primary Superhero Action Button — unified comic lettering & ink frame */
+  .workshop-btn-primary {
+    border: 3px solid var(--comic-border);
+    box-shadow: 4px 4px 0px 0px var(--comic-shadow);
+    @apply inline-flex items-center justify-center gap-2 bg-rust-600 text-white px-6 py-3 font-comic text-lg tracking-wider uppercase hover:bg-rust-500 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] transition-all duration-150;
+  }
+
+  .workshop-btn-primary:hover {
+    box-shadow: 6px 6px 0px 0px var(--comic-shadow);
+  }
+
+  /* Secondary Comic Caption-Yellow Action Button */
+  .workshop-btn-secondary {
+    border: 3px solid var(--comic-border);
+    box-shadow: 4px 4px 0px 0px var(--comic-shadow);
+    @apply inline-flex items-center justify-center gap-2 bg-brass-400 text-[#0D0F18] px-6 py-3 font-comic text-lg tracking-wider uppercase hover:bg-brass-300 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] transition-all duration-150;
+  }
+
+  .workshop-btn-secondary:hover {
+    box-shadow: 6px 6px 0px 0px var(--comic-shadow);
+  }
+
+  /* Comic Narrator Caption Box */
+  .guild-stamp {
+    border: 2.5px solid var(--comic-border);
+    box-shadow: 3px 3px 0px 0px var(--comic-shadow);
+    @apply inline-flex items-center gap-1.5 bg-brass-400 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0D0F18] -rotate-1;
+  }
+
+  /* Heroic Cobalt Issue Badge */
+  .makers-mark {
+    border: 2px solid var(--comic-border);
+    box-shadow: 2px 2px 0px 0px var(--comic-shadow);
+    @apply inline-block bg-[#0055CC] text-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em];
+  }
+
+  /* Halftone Accent Surface */
+  .comic-halftone {
+    background-image: radial-gradient(var(--halftone-dot) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+  }
+}
