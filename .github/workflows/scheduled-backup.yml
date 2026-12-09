@@ -1,0 +1,39 @@
+name: Scheduled repository backup
+
+on:
+  schedule:
+    - cron: '0 2 */5 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout primary repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create dated Git bundle
+        run: |
+          mkdir -p backup-snapshot
+          git bundle create "backup-snapshot/Compound-Awesome-Co-main-${{ github.run_id }}.bundle" --all
+          git bundle verify "backup-snapshot/Compound-Awesome-Co-main-${{ github.run_id }}.bundle"
+
+      - name: Push mirror to backup repository
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          git -c http.extraheader="AUTHORIZATION: basic $(printf ':%s' "$BACKUP_TOKEN" | base64 -w0)" push --force "https://github.com/HCN-SAHIL/Compound-Awesome-Co-backup.git" HEAD:main
+
+          git clone "https://x-access-token:${BACKUP_TOKEN}@github.com/HCN-SAHIL/Compound-Awesome-Co-backup.git" backup-clone
+          cp "backup-snapshot/Compound-Awesome-Co-main-${{ github.run_id }}.bundle" backup-clone/backup/
+          cd backup-clone
+          git config user.name 'GitHub Actions Backup'
+          git config user.email 'backup@github-actions.local'
+          git add backup
+          git commit -m "Add 5-day backup bundle ${{ github.run_id }}" || exit 0
+          git push origin main
