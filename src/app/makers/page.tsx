@@ -21,7 +21,7 @@ export default function MakersPage() {
             rel="noopener noreferrer"
             className="workshop-btn-primary"
           >
-            Open Co-Founder Instagram (@neerav_skywalker_) →
+            Open Founder Instagram (@neerav_skywalker_) →
           </a>
           <a
             href="https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA=="

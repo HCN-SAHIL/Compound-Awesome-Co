@@ -127,7 +127,7 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
           </div>
         </div>
 
-        {/* Qty + Add to basket */}
+        {/* Qty + Add to cart */}
         <div className="flex items-center gap-4 pt-1">
           {product.kind === 'physical' && (
             <div className="inline-flex items-center border-2 border-comic-ink bg-parchment-50">
@@ -168,7 +168,7 @@ export function ProductDetailClient({ product }: { product: CraftProduct }) {
             className="workshop-btn-primary flex-1"
           >
             {product.kind === 'digital' ? <Download className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            Add to Basket
+            Add to Cart
           </button>
         </div>
 

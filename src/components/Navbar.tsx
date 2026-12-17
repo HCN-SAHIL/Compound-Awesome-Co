@@ -61,8 +61,8 @@ export function Navbar() {
           <Link href="/workshop" className="hover:text-rust-600 hover:underline decoration-[3px] underline-offset-4 transition-colors">
             The Workshop
           </Link>
-          <Link href="/account" className="hover:text-rust-600 hover:underline decoration-[3px] underline-offset-4 transition-colors inline-flex items-center gap-1">
-            <User className="w-3.5 h-3.5" /> Account
+          <Link href="/definitions" className="hover:text-rust-600 hover:underline decoration-[3px] underline-offset-4 transition-colors">
+            Guide
           </Link>
         </nav>
 
@@ -81,10 +81,10 @@ export function Navbar() {
           <button
             onClick={() => setIsOpen(true)}
             className="inline-flex items-center gap-2 border-[2.5px] border-comic-ink bg-brass-400 px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D0F18] shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-300 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
-            aria-label="Open workshop basket"
+            aria-label="Open workshop cart"
           >
             <ShoppingBag className="w-4 h-4 text-rust-600" />
-            <span>Basket</span>
+            <span>Cart</span>
             <span className="bg-rust-600 text-white border border-[#0D0F18] px-1.5 py-0.5 text-[10px] font-bold">
               {totalItems}
             </span>
@@ -92,8 +92,9 @@ export function Navbar() {
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 border-[2.5px] border-comic-ink bg-parchment-100 text-iron-900 shadow-[2px_2px_0px_0px_var(--comic-shadow)]"
+            className="lg:hidden p-2 border-[2.5px] border-comic-ink bg-parchment-200 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -101,23 +102,46 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t-[3px] border-comic-ink bg-parchment-200 px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase tracking-[0.16em]">
-          <Link href="/shop" onClick={() => setMobileOpen(false)} className="block py-1.5 text-iron-900 hover:text-rust-600">
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden border-t-[3px] border-comic-ink bg-parchment-100 px-4 py-4 space-y-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] shadow-[0_6px_0_0_var(--comic-shadow)]"
+        >
+          <Link
+            href="/shop"
+            onClick={() => setMobileOpen(false)}
+            className="block border-[2.5px] border-comic-ink bg-parchment-50 px-3.5 py-2.5 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+          >
             Catalogue
           </Link>
-          <Link href="/commissions" onClick={() => setMobileOpen(false)} className="block py-1.5 text-iron-900 hover:text-rust-600">
+          <Link
+            href="/commissions"
+            onClick={() => setMobileOpen(false)}
+            className="block border-[2.5px] border-comic-ink bg-parchment-50 px-3.5 py-2.5 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+          >
             Commissions
           </Link>
-          <Link href="/makers" onClick={() => setMobileOpen(false)} className="block py-1.5 text-iron-900 hover:text-rust-600">
+          <Link
+            href="/makers"
+            onClick={() => setMobileOpen(false)}
+            className="block border-[2.5px] border-comic-ink bg-parchment-50 px-3.5 py-2.5 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+          >
             Craftsman
           </Link>
-          <Link href="/workshop" onClick={() => setMobileOpen(false)} className="block py-1.5 text-iron-900 hover:text-rust-600">
+          <Link
+            href="/workshop"
+            onClick={() => setMobileOpen(false)}
+            className="block border-[2.5px] border-comic-ink bg-parchment-50 px-3.5 py-2.5 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+          >
             The Workshop
           </Link>
-          <Link href="/account" onClick={() => setMobileOpen(false)} className="block py-1.5 text-iron-900 hover:text-rust-600">
-            Account
+          <Link
+            href="/definitions"
+            onClick={() => setMobileOpen(false)}
+            className="block border-[2.5px] border-comic-ink bg-parchment-50 px-3.5 py-2.5 text-iron-900 shadow-[3px_3px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
+          >
+            Guide
           </Link>
-        </div>
+        </nav>
       )}
     </header>
   );

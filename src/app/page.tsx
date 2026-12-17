@@ -1,15 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Hammer, Layers, Paintbrush, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Hammer } from 'lucide-react';
 import { CRAFT_CATEGORIES, CRAFT_PRODUCTS, MAKERS } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
-import { ReviewsSection } from '@/components/ReviewsSection';
-import { FounderSpotlight } from '@/components/FounderSpotlight';
 import { LookbookSection } from '@/components/LookbookSection';
 import { DropEventBanner } from '@/components/DropEventBanner';
 
 export default function HomePage() {
-  const featured = CRAFT_PRODUCTS.filter((p) => p.featured).slice(0, 6);
+  const featured = CRAFT_PRODUCTS.filter((p) => p.featured).slice(0, 3);
 
   return (
     <div>
@@ -38,6 +36,12 @@ export default function HomePage() {
               </Link>
               <Link href="/commissions" className="workshop-btn-secondary">
                 Commission a Piece
+              </Link>
+              <Link
+                href="/definitions"
+                className="inline-flex items-center justify-center gap-2 border-[3px] border-comic-ink bg-parchment-50 px-5 py-3 font-comic text-lg tracking-wider uppercase text-iron-900 shadow-[4px_4px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-150"
+              >
+                Materials &amp; Finishes Guide <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
 
@@ -204,121 +208,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* MAKERS STRIP */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex items-end justify-between pb-6 border-b-[3px] border-comic-ink">
+      {/* CRAFTSMAN & PORTFOLIO PREVIEW (compact) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-[3px] border-comic-ink">
           <div>
-            <span className="guild-stamp">
-              Craftsman
-            </span>
-            <h2 className="font-comic text-3xl sm:text-4xl text-iron-900 mt-2">Founder &amp; Partner Benches</h2>
+            <span className="guild-stamp">Craftsman</span>
+            <h2 className="font-comic text-3xl sm:text-4xl text-iron-900 mt-2">Founder &amp; Client Portfolio</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://www.instagram.com/compound_awesome_co?evlk=MTY3Z2hwMDVqY3A5cA=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-brass-400 text-[#0D0F18] border-2 border-[#0D0F18] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] shadow-[2px_2px_0px_0px_#0D0F18] hover:bg-rust-600 hover:text-white transition-colors"
-            >
-              @compound_awesome_co →
-            </a>
-            <a
-              href="https://www.instagram.com/neerav_skywalker_?bqrl=MTA1aTRxNGtocm16NQ=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-parchment-50 text-iron-900 border-2 border-comic-ink px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] shadow-[2px_2px_0px_0px_var(--comic-shadow)] hover:bg-brass-400 hover:text-[#0D0F18] transition-colors"
-            >
-              Co-Founder IG →
-            </a>
-            <Link href="/makers" className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-rust-600 hover:underline decoration-2">
-              Open Craftsman Profile →
-            </Link>
-          </div>
+          <Link href="/makers" className="workshop-btn-secondary text-sm py-2 px-4">
+            View Craftsman &amp; Full Portfolio <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6">
           {MAKERS.map((m) => (
-            <Link key={m.id} href={`/makers/${m.slug}`} className="workshop-card p-5 flex gap-4 items-start">
+            <Link key={m.id} href={`/makers/${m.slug}`} className="workshop-card p-4 flex gap-4 items-center">
               <Image
                 src={m.portrait}
                 alt={m.name}
-                width={160}
-                height={160}
-                sizes="80px"
-                className="w-20 h-20 object-cover border-[2.5px] border-comic-ink shrink-0 shadow-[3px_3px_0px_0px_var(--comic-shadow)]"
+                width={120}
+                height={120}
+                sizes="64px"
+                className="w-16 h-16 object-cover border-[2.5px] border-comic-ink shrink-0 shadow-[3px_3px_0px_0px_var(--comic-shadow)]"
               />
-              <div className="space-y-1">
+              <div className="min-w-0">
                 <span className="makers-mark">{m.craftFocus}</span>
-                <h3 className="font-comic text-2xl text-iron-900">{m.name}</h3>
+                <h3 className="font-comic text-xl text-iron-900 truncate">{m.name}</h3>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-patina-600">{m.location}</p>
-                <p className="text-xs text-iron-700 line-clamp-2 pt-1">{m.story}</p>
               </div>
             </Link>
           ))}
         </div>
 
-        <FounderSpotlight />
-      </section>
-
-      {/* SEPARATE COLLAPSIBLE LOOKBOOK */}
-      <LookbookSection />
-
-      {/* CRAFTSMANSHIP PROCESS */}
-      <section id="craft" className="bg-parchment-200 comic-halftone border-y-[3px] border-comic-ink my-8 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <span className="guild-stamp">
-              Origin Story · 4-Panel Process
-            </span>
-            <h2 className="font-comic text-3xl sm:text-4xl text-iron-900 mt-2">
-              Engineering Rigor Meets Old-World Weathering
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Layers,
-                step: '01 · Structural Slice',
-                title: 'Load-Bearing Geometry',
-                desc: 'Tuned wall perimeters, brass heat-set inserts, and gyroid infill built for real handling.',
-              },
-              {
-                icon: Wrench,
-                step: '02 · Bench Sanding',
-                title: 'Zero Layer-Line Trace',
-                desc: 'Progressive wet-sanding and filler-priming until seams vanish like cast metal.',
-              },
-              {
-                icon: Paintbrush,
-                step: '03 · Oxide & Patina',
-                title: 'Hand-Brushed Rust',
-                desc: 'Layered iron-oxide washes, graphite rubs, and oil grime for authentic lived-in character.',
-              },
-              {
-                icon: ShieldCheck,
-                step: '04 · Sealed Dispatch',
-                title: 'Crate-Grade Packing',
-                desc: 'Matte UV clear-coat and custom-fitted foam bracing for safe transit.',
-              },
-            ].map((item) => (
-              <div key={item.step} className="stitched-panel space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] bg-brass-400 border-2 border-[#0D0F18] px-2 py-0.5 text-[#0D0F18]">
-                    {item.step}
-                  </span>
-                  <item.icon className="w-5 h-5 text-rust-600" />
-                </div>
-                <h3 className="font-comic text-2xl text-iron-900">{item.title}</h3>
-                <p className="text-sm text-iron-700 leading-relaxed">{item.desc}</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5">
+          {[
+            { src: '/images/iron-man-mk1.jpg', label: 'Mk. I Iron-Oxide Helm' },
+            { src: '/images/batarang-kit.jpg', label: 'Armory Batarang Kit' },
+            { src: '/images/custom-showcase.jpg', label: 'Bespoke Forge Work' },
+            { src: '/images/founder-batman.jpg', label: 'Convention Props' },
+          ].map((photo) => (
+            <Link
+              key={photo.label}
+              href="/makers"
+              className="workshop-card group overflow-hidden p-2 bg-parchment-50"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden border-2 border-comic-ink">
+                <Image
+                  src={photo.src}
+                  alt={photo.label}
+                  width={400}
+                  height={300}
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
-            ))}
-          </div>
+              <p className="pt-2 px-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-iron-900 truncate">
+                {photo.label}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* COLLECTOR REVIEWS */}
-      <ReviewsSection />
+      {/* COLLAPSIBLE SLIDESHOW / LOOKBOOK DROPDOWN */}
+      <LookbookSection />
     </div>
   );
 }

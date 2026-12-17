@@ -1,9 +1,13 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { CraftProduct, MAKERS, formatPaise } from '@/data/catalog';
+import { useCart } from './CartProvider';
 
 export function ProductCard({ product }: { product: CraftProduct }) {
   const maker = MAKERS.find((m) => m.slug === product.makerSlug);
+  const { addItem } = useCart();
 
   return (
     <Link href={`/shop/${product.slug}`} className="workshop-card group flex flex-col overflow-hidden">
@@ -57,9 +61,28 @@ export function ProductCard({ product }: { product: CraftProduct }) {
               </p>
             )}
           </div>
-          <span className="font-comic text-base tracking-wider uppercase bg-rust-600 text-white border-2 border-comic-ink px-3 py-1 shadow-[2px_2px_0px_0px_var(--comic-shadow)] group-hover:bg-rust-500 transition-colors">
-            Inspect →
-          </span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              addItem(
+                {
+                  productId: product.id,
+                  slug: product.slug,
+                  name: product.name,
+                  sku: product.sku,
+                  finish: 'Standard',
+                  unitPricePaise: product.pricePaise,
+                  image: product.images[0],
+                },
+                1,
+              );
+            }}
+            className="font-comic text-base tracking-wider uppercase bg-rust-600 text-white border-2 border-comic-ink px-3 py-1 shadow-[2px_2px_0px_0px_var(--comic-shadow)] hover:bg-rust-500 transition-colors"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     </Link>

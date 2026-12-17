@@ -20,7 +20,7 @@ export function CartDrawer() {
       <div className="w-full max-w-md bg-parchment-100 border-l-[3px] border-comic-ink h-full flex flex-col shadow-2xl">
         <div className="px-6 py-5 border-b-[3px] border-comic-ink flex items-center justify-between bg-brass-400">
           <div>
-            <h2 className="font-comic text-2xl tracking-wide text-[#0D0F18]">Workshop Satchel</h2>
+            <h2 className="font-comic text-2xl tracking-wide text-[#0D0F18]">Workshop Cart</h2>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0D0F18]/80">
               Ready-Made Artifacts
             </p>
@@ -28,7 +28,7 @@ export function CartDrawer() {
           <button
             onClick={() => setIsOpen(false)}
             className="p-2 border-2 border-[#0D0F18] bg-white hover:bg-rust-600 hover:text-white text-[#0D0F18] shadow-[2px_2px_0px_0px_#0D0F18] transition-colors"
-            aria-label="Close satchel"
+            aria-label="Close cart"
           >
             <X className="w-4 h-4" />
           </button>
@@ -43,7 +43,7 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {items.length === 0 ? (
             <div className="text-center py-16 space-y-4">
-              <p className="font-comic text-2xl text-iron-900">Your satchel is currently empty.</p>
+              <p className="font-comic text-2xl text-iron-900">Your cart is currently empty.</p>
               <p className="text-sm text-iron-700">
                 Browse the Ready-Made Bench or commission a custom piece from raw files.
               </p>
@@ -118,21 +118,21 @@ export function CartDrawer() {
               <span className="uppercase tracking-[0.14em] font-bold text-iron-700">Subtotal (GST Incl.)</span>
               <span className="text-lg font-bold text-iron-900">{formatPaise(subtotalPaise)}</span>
             </div>
-            <Link
-              href="/checkout"
-              onClick={() => setIsOpen(false)}
-              className="workshop-btn-primary w-full"
-            >
-              Proceed to Dispatch <ArrowRight className="w-4 h-4" />
-            </Link>
             <a
               href={createWhatsAppOrderLink(items)}
               target="_blank"
               rel="noopener noreferrer"
-              className="workshop-btn-secondary w-full text-center"
+              className="workshop-btn-primary w-full text-center"
             >
               Order via WhatsApp (+91 77382 60440) →
             </a>
+            <Link
+              href="/checkout"
+              onClick={() => setIsOpen(false)}
+              className="workshop-btn-secondary w-full"
+            >
+              Proceed to Checkout <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         )}
       </div>

@@ -100,7 +100,7 @@ const LOOKBOOK_ENTRIES: LookbookEntry[] = [
 ];
 
 export function LookbookSection() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [activeShot, setActiveShot] = useState<LookbookEntry | null>(null);
 
   return (

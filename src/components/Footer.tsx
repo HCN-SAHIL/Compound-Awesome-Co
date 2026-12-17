@@ -51,6 +51,7 @@ export function Footer() {
             <li><Link href="/shop" className="hover:text-brass-400 transition-colors">Catalogue</Link></li>
             <li><Link href="/commissions" className="hover:text-brass-400 transition-colors">Request Custom Commission</Link></li>
             <li><Link href="/makers" className="hover:text-brass-400 transition-colors">Craftsman Profile</Link></li>
+            <li><Link href="/definitions" className="hover:text-brass-400 transition-colors">Materials &amp; Finishes Guide</Link></li>
             <li><Link href="/checkout" className="hover:text-brass-400 transition-colors">Satchel &amp; Checkout</Link></li>
             <li><Link href="/admin" className="hover:text-brass-400 transition-colors">Forge Ledger (Admin)</Link></li>
           </ul>

@@ -57,7 +57,7 @@ export default async function MakerProfilePage({ params }: { params: Promise<{ s
                 rel="noopener noreferrer"
                 className="workshop-btn-secondary"
               >
-                Open Co-Founder Profile (@neerav_skywalker_) →
+                Open Founder Profile (@neerav_skywalker_) →
               </a>
             )}
             {maker.companyInstagramUrl && (
