@@ -107,14 +107,16 @@ export function PromoWheelPopup({
   useEffect(() => {
     if (!enabled) return;
 
-    const savedWin = localStorage.getItem(STORAGE_WON_KEY);
-    if (savedWin) {
-      try {
-        setWonSegment(JSON.parse(savedWin) as PromoWheelSegment);
-      } catch {
-        localStorage.removeItem(STORAGE_WON_KEY);
+    queueMicrotask(() => {
+      const savedWin = localStorage.getItem(STORAGE_WON_KEY);
+      if (savedWin) {
+        try {
+          setWonSegment(JSON.parse(savedWin) as PromoWheelSegment);
+        } catch {
+          localStorage.removeItem(STORAGE_WON_KEY);
+        }
       }
-    }
+    });
 
     const dismissed = localStorage.getItem(STORAGE_DISMISSED_KEY);
     if (dismissed) return;
@@ -157,7 +159,6 @@ export function PromoWheelPopup({
     const deltaToTarget = (desiredMod - currentMod + 360) % 360;
     const extraSpins = 6 * 360;
     const totalDelta = extraSpins + deltaToTarget;
-    const targetRot = startRot + totalDelta;
 
     const duration = 4600;
     const startTime = performance.now();

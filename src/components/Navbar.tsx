@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Menu, X, User, Moon, Sun } from 'lucide-react';
+import { ShoppingBag, Menu, X, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCart } from './CartProvider';
 
